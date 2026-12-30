@@ -1,13 +1,13 @@
 working_directory: "/"
 
 build:
-  system: auto
-  command: "npm install --include=dev && npm run build"
+  system: docker
   min_cpu: 0.5
   max_cpu: 2
   min_memory: 512
   max_memory: 2048
 
+dockerfile_path: "./Dockerfile"
 post_build_command: "npm run prisma:deploy"
 start_command: "npm run start:prod"
 
