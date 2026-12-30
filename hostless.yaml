@@ -1,0 +1,26 @@
+working_directory: "/"
+
+build:
+  system: auto
+  command: "npm install --include=dev && npm run build"
+  min_cpu: 0.5
+  max_cpu: 2
+  min_memory: 512
+  max_memory: 2048
+
+post_build_command: "npm run prisma:deploy"
+start_command: "npm run start:prod"
+
+scaling:
+  trigger: http_requests
+  min_replicas: 1
+  max_replicas: 1
+  min_cpu: 0.1
+  max_cpu: 0.3
+  min_memory: 256
+  max_memory: 512
+
+health_check:
+  type: http
+  http_path: "/"
+  interval_in_seconds: 30
